@@ -56,3 +56,12 @@ resilience4j:
       productService:
         timeout-duration: 2s
 
+eureka:
+  instance:
+    hostname: ${spring.application.name}
+    instance-id: ${spring.application.name}:${random.uuid}
+    prefer-ip-address: false
+  client:
+    service-url:
+      defaultZone: http://discovery-service:8761/eureka
+

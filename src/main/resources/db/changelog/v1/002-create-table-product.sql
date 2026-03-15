@@ -1,4 +1,5 @@
 --liquibase formatted sql
+--changeset rhuan.resende:002-create-table-product
 
 CREATE TYPE product_status AS ENUM (
     'ACTIVE',

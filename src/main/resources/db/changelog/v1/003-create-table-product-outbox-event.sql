@@ -1,4 +1,5 @@
 --liquibase formatted sql
+--changeset rhuan.resende:003-create-table-product-outbox-event
 
 CREATE TYPE outbox_status AS ENUM (
     'PENDING',
