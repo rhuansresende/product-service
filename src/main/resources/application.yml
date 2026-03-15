@@ -5,6 +5,9 @@ spring:
   application:
     name: product-service
     version: "@project.version@"
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/db.changelog-master.xml
   kafka:
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
@@ -14,7 +17,7 @@ spring:
       auto-offset-reset: earliest
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
