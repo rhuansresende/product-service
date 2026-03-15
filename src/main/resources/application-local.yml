@@ -1,0 +1,22 @@
+spring:
+  config:
+    activate:
+      on-profile: local
+  kafka:
+    bootstrap-servers: localhost:9092
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/product_db
+    username: postgres
+    password: aA@741859
+  jpa:
+    show-sql: true
+logging:
+  level:
+    org.springframework.kafka: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+kafka:
+  topic:
+    partitions: 3
+    replication: 1

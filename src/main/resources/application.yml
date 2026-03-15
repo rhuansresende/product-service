@@ -1,0 +1,55 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: product-service
+    version: "@project.version@"
+  kafka:
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: order-group
+      auto-offset-reset: earliest
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          time_zone: America/Sao_Paulo
+    show-sql: false
+resilience4j:
+  circuitbreaker:
+    instances:
+      productService:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+
+  retry:
+    instances:
+      productService:
+        max-attempts: 3
+        wait-duration: 2s
+
+  bulkhead:
+    instances:
+      productService:
+        max-concurrent-calls: 20
+
+  ratelimiter:
+    instances:
+      productService:
+        limit-for-period: 50
+        limit-refresh-period: 1s
+
+  timelimiter:
+    instances:
+      productService:
+        timeout-duration: 2s
+
